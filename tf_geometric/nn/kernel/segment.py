@@ -34,7 +34,7 @@ def segment_softmax(data, segment_ids, num_segments):
     return score
 
 
-@tf.function
+@tf.function(input_signature=[tf.TensorSpec(shape=(None,), dtype=tf.int32), tf.TensorSpec(shape=(), dtype=tf.int32)])
 def segment_count(index, num_segments=None):
     data = tf.ones_like(index)
     if num_segments is None:

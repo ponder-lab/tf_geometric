@@ -73,6 +73,7 @@ class MeanPoolNetwork(tf.keras.Model):
         self.dense = tf.keras.layers.Dense(num_classes)
 
     # @tf_utils.function(experimental_relax_shapes=True)
+    @tf.function
     def call(self, inputs, training=None, mask=None):
         x, edge_index, node_graph_index = inputs
 
