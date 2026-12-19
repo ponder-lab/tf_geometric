@@ -89,6 +89,7 @@ class GINPoolNetwork(keras.Model):
             keras.layers.Dense(num_classes)
         ])
 
+    @tf.function
     def call(self, inputs, training=False, mask=None):
 
         if len(inputs) == 4:

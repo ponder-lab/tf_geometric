@@ -50,6 +50,7 @@ class Bilinear(tf.keras.Model):
     def build(self, input_shapes):
         self.dense = tf.keras.layers.Dense(input_shapes[1][-1], use_bias=False)
 
+    @tf.function
     def call(self, inputs, training=None, mask=None, cache=None):
         a, b = inputs
         h = tf.reduce_sum(self.dense(a) * b, axis=-1) + self.bias
