@@ -34,7 +34,7 @@ def segment_softmax(data, segment_ids, num_segments):
     return score
 
 
-@tf.function
+@tf.function(reduce_retracing=True)
 def segment_count(index, num_segments=None):
     data = tf.ones_like(index)
     if num_segments is None:
