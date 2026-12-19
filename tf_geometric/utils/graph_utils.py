@@ -212,6 +212,7 @@ def convert_edge_to_directed(edge_index, edge_props=None, merge_modes=None):
     return updated_edge_index, updated_edge_props
 
 
+@tf.function
 def convert_x_to_3d(x, source_index, k=None, pad=True):
     source_index_perm = tf.argsort(source_index, stable=True)
     sorted_source_index = tf.gather(source_index, source_index_perm)
@@ -911,6 +912,7 @@ class LaplacianMaxEigenvalue(object):
 
 # CACHE_KEY_ADJ_NORMED_EDGE = "adj_normed_edge"
 
+@tf.function
 def adj_norm_edge(edge_index, num_nodes, edge_weight=None, add_self_loop=False, cache=None):
     cache_key = "adj_normed_edge"
     if cache is not None:
