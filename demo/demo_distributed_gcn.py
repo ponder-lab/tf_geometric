@@ -25,6 +25,7 @@ class GCNNetwork(tf.keras.Model):
         self.gcn1 = GCN(num_classes, kernel_regularizer=L1L2(l2=l2_coef))
         self.dropout = tf.keras.layers.Dropout(drop_rate)
 
+    @tf.function
     def call(self, inputs, training=None, mask=None):
         x, edge_index = inputs
         h = self.dropout(x, training=training)
