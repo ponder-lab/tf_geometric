@@ -23,7 +23,7 @@ def segment_op_with_pad(segment_op, data, segment_ids, num_segments):
     return outputs
 
 
-@tf.function
+@tf.function(reduce_retracing=True)
 def segment_softmax(data, segment_ids, num_segments):
     max_values = tf.math.unsorted_segment_max(data, segment_ids, num_segments=num_segments)
     gathered_max_values = tf.gather(max_values, segment_ids)

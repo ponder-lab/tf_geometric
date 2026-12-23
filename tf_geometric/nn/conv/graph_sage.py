@@ -62,6 +62,7 @@ def mean_graph_sage(x, edge_index, edge_weight,
 
 
 
+@tf.function
 def sum_graph_sage(x, edge_index, edge_weight,
                     self_kernel,
                     neighbor_kernel,
