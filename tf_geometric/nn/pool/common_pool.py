@@ -13,7 +13,7 @@ def mean_pool(x, node_graph_index, num_graphs=None):
     return sum_x / (tf.cast(tf.expand_dims(num_nodes_of_graphs, -1), tf.float32) + 1e-8)
 
 
-@tf.function
+@tf.function(input_signature=[tf.TensorSpec(shape=(None, None), dtype=tf.float32), tf.TensorSpec(shape=(None,), dtype=tf.int32)])
 def sum_pool(x, node_graph_index, num_graphs=None):
     if num_graphs is None:
         num_graphs = tf.reduce_max(node_graph_index) + 1

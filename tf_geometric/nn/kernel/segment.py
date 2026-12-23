@@ -23,7 +23,7 @@ def segment_op_with_pad(segment_op, data, segment_ids, num_segments):
     return outputs
 
 
-@tf.function
+@tf.function(input_signature=[tf.TensorSpec(shape=None, dtype=tf.float32), tf.TensorSpec(shape=(None,), dtype=tf.int32), tf.TensorSpec(shape=(), dtype=tf.int32)])
 def segment_softmax(data, segment_ids, num_segments):
     max_values = tf.math.unsorted_segment_max(data, segment_ids, num_segments=num_segments)
     gathered_max_values = tf.gather(max_values, segment_ids)
