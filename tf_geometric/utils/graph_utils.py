@@ -270,6 +270,7 @@ def remove_self_loop_edge(edge_index, edge_weight=None):
     return edge_index, edge_weight
 
 
+@tf.function
 def convert_dense_adj_to_edge(dense_adj):
     num_nodes = tf.shape(dense_adj)[0]
     row, col = tf.meshgrid(tf.range(num_nodes), tf.range(num_nodes), indexing="ij")
