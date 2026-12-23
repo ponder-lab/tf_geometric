@@ -218,6 +218,7 @@ def gcn_cache_normed_edge(graph, renorm=True, improved=False, override=False):
     gcn_norm_edge(graph.edge_index, graph.num_nodes, graph.edge_weight, renorm, improved, graph.cache)
 
 
+@tf.function
 def gcn_mapper(repeated_x, neighbor_x, edge_weight=None):
     return neighbor_x * tf.expand_dims(edge_weight, 1)
 
