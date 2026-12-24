@@ -152,7 +152,9 @@ train_batch_generator = create_graph_generator(train_graphs, batch_size, shuffle
 
 
 best_test_acc = 0
-for step in tqdm(range(0, 4000)):
+# Bound for the corpus harness: 20 steps, chosen by a bound trial: every shape sum_pool sees is fixed
+# from step 0, and 20 steps recorded as many signatures as twice it (bound trial).
+for step in tqdm(range(0, 20)):
     batch_graph = next(train_batch_generator)
     loss = train_step(batch_graph)
 
